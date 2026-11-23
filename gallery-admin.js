@@ -66,6 +66,9 @@ const statusBox =
 const galleryList =
     document.getElementById("gallery-admin-list");
 
+const featuredInput =
+    document.getElementById("gallery-featured");
+
 const formHeading =
     document.getElementById("gallery-form-heading");
 
@@ -78,6 +81,7 @@ let currentUser = null;
 let editingGalleryId = null;
 let existingImageUrl = "";
 let galleryData = {};
+let newPhotoRefKey = null;
 
 
 // ==========================================
@@ -378,6 +382,10 @@ function renderGalleryList(data) {
             details.push("Rating: " + photo.rating + "/5");
         }
 
+        if (photo.featured) {
+            details.push("★ Shown on home page");
+        }
+
         description.textContent =
             details.length
                 ? details.join(" • ")
@@ -393,9 +401,9 @@ function renderGalleryList(data) {
 
         editButton.type = "button";
 
-        editButton.className = "gallery-edit-btn";
-
-        editButton.textContent = "Edit";
+        editButton.className = "gallery-edit-btn icon-btn icon-left";
+        editButton.setAttribute("aria-label", "Edit photo");
+        editButton.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
 
         editButton.addEventListener("click", () => {
 
@@ -408,9 +416,9 @@ function renderGalleryList(data) {
 
         deleteButton.type = "button";
 
-        deleteButton.className = "gallery-delete-btn";
-
-        deleteButton.textContent = "Delete";
+        deleteButton.className = "gallery-delete-btn icon-btn icon-right";
+        deleteButton.setAttribute("aria-label", "Delete photo");
+        deleteButton.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>`;
 
         deleteButton.addEventListener("click", () => {
 
@@ -419,19 +427,24 @@ function renderGalleryList(data) {
         });
 
 
-        actions.append(
-            editButton,
-            deleteButton
-        );
+        const thumb = document.createElement("div");
+        thumb.className = "gallery-admin-thumb";
+        thumb.append(image, editButton, deleteButton);
+
+        if (photo.featured) {
+            const star = document.createElement("span");
+            star.className = "admin-chip";
+            star.textContent = "★ Home page";
+            thumb.appendChild(star);
+        }
 
         content.append(
             heading,
-            description,
-            actions
+            description
         );
 
         card.append(
-            image,
+            thumb,
             content
         );
 
@@ -471,6 +484,10 @@ function editGalleryPhoto(id, photo) {
 
     if (categoryInput) {
         categoryInput.value = photo.category || "";
+    }
+
+    if (featuredInput) {
+        featuredInput.checked = photo.featured === true;
     }
 
     if (imageInput) {
@@ -528,7 +545,7 @@ async function deleteGalleryPhoto(id, button) {
 
     button.disabled = true;
 
-    button.textContent = "Deleting...";
+    button.classList.add("is-busy");
 
     try {
 
@@ -551,7 +568,7 @@ async function deleteGalleryPhoto(id, button) {
 
         button.disabled = false;
 
-        button.textContent = "Delete";
+        button.classList.remove("is-busy");
 
     }
 
@@ -686,6 +703,8 @@ form?.addEventListener("submit", async (event) => {
                 categoryInput?.value
             ),
 
+            featured: featuredInput?.checked === true,
+
             updatedAt: Date.now()
 
         };
@@ -715,6 +734,8 @@ form?.addEventListener("submit", async (event) => {
                 ref(db, "gallery")
             );
 
+            newPhotoRefKey = newPhotoRef.key;
+
             await set(
                 newPhotoRef,
                 photoData
@@ -727,10 +748,30 @@ form?.addEventListener("submit", async (event) => {
         }
 
 
+        // Only one photo can be shown on the home page.
+        if (photoData.featured) {
+
+            const keepId = editingGalleryId || newPhotoRefKey;
+
+            const clearUpdates = {};
+
+            Object.keys(galleryData).forEach((otherId) => {
+                if (otherId !== keepId && galleryData[otherId]?.featured) {
+                    clearUpdates[`${otherId}/featured`] = false;
+                }
+            });
+
+            if (Object.keys(clearUpdates).length) {
+                await update(ref(db, "gallery"), clearUpdates);
+            }
+        }
+
+        const wasEditing = Boolean(editingGalleryId);
+
         resetGalleryForm();
 
         showStatus(
-            editingGalleryId
+            wasEditing
                 ? "Gallery photo saved successfully."
                 : "Gallery photo uploaded successfully."
         );

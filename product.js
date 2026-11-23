@@ -5,6 +5,7 @@
 // ==========================================
 
 import { db } from "./firebase.js";
+import { optimizeImage, originalImage } from "./img-utils.js";
 
 import {
     ref,
@@ -18,7 +19,7 @@ import {
 
 const WHATSAPP_NUMBER = "919995953131";
 
-const FALLBACK_IMAGE = "assets/logo.png";
+const FALLBACK_IMAGE = "assets/logo-web.png";
 
 
 // ==========================================
@@ -235,10 +236,10 @@ function getProductImages(product) {
 
 
     // --------------------------------------
-    // MAXIMUM 3 IMAGES
+    // MAXIMUM 5 IMAGES
     // --------------------------------------
 
-    return images.slice(0, 3);
+    return images.slice(0, 5).map(image => optimizeImage(image, 1200));
 
 }
 
@@ -298,8 +299,7 @@ function renderProduct(product) {
 
 
     const description =
-        product.description ||
-        "Beautiful and comfortable kidswear from Baby Kid.";
+        String(product.description || "").trim();
 
 
     const price =
@@ -349,6 +349,13 @@ function renderProduct(product) {
     // PRICE HTML
     // ======================================
 
+    const percentOff =
+        oldPrice > price
+            ? Math.round(((oldPrice - price) / oldPrice) * 100)
+            : 0;
+
+    const soldOut = product.soldOut === true;
+
     const priceHTML =
         oldPrice > price
 
@@ -362,6 +369,10 @@ function renderProduct(product) {
                     <span class="product-old-price">
                         ₹${oldPrice}
                     </span>
+
+                    ${percentOff >= 1
+                        ? `<span class="off-chip">${percentOff}% off</span>`
+                        : ""}
 
                 </div>
             `
@@ -442,6 +453,7 @@ function renderProduct(product) {
                  ================================== -->
 
             <div class="product-main-image">
+                ${soldOut ? '<span class="soldout-ribbon">Sold out</span>' : ""}
 
 
                 ${
@@ -607,14 +619,23 @@ function renderProduct(product) {
                 <h1 class="product-title">
                     ${escapeHtml(name)}
                 </h1>
+                <button type="button" class="fav-btn fav-btn-lg"
+                    data-fav-id="${escapeAttribute(productId)}"
+                    data-fav-name="${escapeAttribute(name)}"
+                    data-fav-price="${price}"
+                    data-fav-image="${escapeAttribute(images[0])}"
+                    aria-label="Save to favourites" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span>Save</span>
+                </button>
 
 
                 ${priceHTML}
 
 
-                <p class="product-description">
-                    ${escapeHtml(description)}
-                </p>
+                ${description
+                    ? `<p class="product-description">${escapeHtml(description)}</p>`
+                    : ""}
 
 
                 ${sizeHTML}
@@ -624,7 +645,13 @@ function renderProduct(product) {
                      ORDER FORM
                      ================================== -->
 
-                <form
+                ${soldOut
+                    ? `<div class="soldout-note">
+                            <strong>Currently sold out</strong>
+                            <span>This item is not available right now. Message us on WhatsApp to ask when it will be back.</span>
+                            <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" class="secondary-btn">Ask on WhatsApp</a>
+                       </div>`
+                    : `                <form
                     id="product-order-form"
                     class="product-order-form"
                 >
@@ -703,7 +730,7 @@ function renderProduct(product) {
                     </button>
 
 
-                </form>
+                </form>`}
 
 
             </div>
@@ -805,6 +832,8 @@ function renderProduct(product) {
         images,
         name
     );
+
+    loadRelatedProducts(product);
 
 
     // ======================================
@@ -1899,7 +1928,7 @@ function setupProductInteractions(
 
 
             message +=
-                `%0A*Product Photo:*%0A${encodeURIComponent(currentImage)}`;
+                `%0A*Product Photo:*%0A${encodeURIComponent(originalImage(currentImage))}`;
 
 
             // ==================================
@@ -1909,6 +1938,12 @@ function setupProductInteractions(
             const whatsappUrl =
                 `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
+
+            window.dispatchEvent(
+                new CustomEvent("bk:order", {
+                    detail: { target: orderForm }
+                })
+            );
 
             window.open(
                 whatsappUrl,
@@ -1964,3 +1999,112 @@ function escapeAttribute(value) {
 // ==========================================
 
 loadProduct();
+
+// ==========================================
+// RELATED PRODUCTS ("More like this")
+// Mostly the same category, a few others
+// ==========================================
+
+async function loadRelatedProducts(currentProduct) {
+
+    try {
+
+        const snapshot = await get(ref(db, "products"));
+
+        if (!snapshot.exists()) {
+            return;
+        }
+
+        const all = Object.entries(snapshot.val())
+            .filter(([id, item]) =>
+                id !== productId && item && item.name
+            );
+
+        if (all.length === 0) {
+            return;
+        }
+
+        const sameCategory = all.filter(
+            ([, item]) => item.category === currentProduct.category
+        );
+
+        const others = all.filter(
+            ([, item]) => item.category !== currentProduct.category
+        );
+
+        const shuffle = (list) =>
+            list
+                .map(entry => ({ entry, sort: Math.random() }))
+                .sort((a, b) => a.sort - b.sort)
+                .map(({ entry }) => entry);
+
+        const TOTAL = 8;
+        const SAME_TARGET = 6;
+
+        const pickedSame =
+            shuffle(sameCategory).slice(0, SAME_TARGET);
+
+        const pickedOthers =
+            shuffle(others).slice(0, TOTAL - pickedSame.length);
+
+        let picked = [...pickedSame, ...pickedOthers];
+
+        // not enough others? fill with remaining same-category items
+        if (picked.length < TOTAL) {
+            const used = new Set(picked.map(([id]) => id));
+            const rest = shuffle(
+                sameCategory.filter(([id]) => !used.has(id))
+            );
+            picked = [...picked, ...rest].slice(0, TOTAL);
+        }
+
+        const section = document.createElement("section");
+        section.className = "related-products";
+
+        section.innerHTML = `
+            <h2 class="related-title">You may also like</h2>
+            <div class="related-grid">
+                ${picked.map(([id, item]) => {
+
+                    const image =
+                        optimizeImage(getProductImages(item)[0], 450);
+
+                    const price =
+                        Number(item.price) || 0;
+
+                    return `
+                        <a
+                            href="product.html?id=${encodeURIComponent(id)}"
+                            class="related-card"
+                        >
+                            <span class="related-image">
+                                <img
+                                    src="${escapeAttribute(image)}"
+                                    alt="${escapeAttribute(item.name)}"
+                                    loading="lazy"
+                                >
+                            </span>
+                            <span class="related-name">
+                                ${escapeHtml(item.name)}
+                            </span>
+                            <span class="related-price">
+                                ₹${price}
+                            </span>
+                        </a>
+                    `;
+                }).join("")}
+            </div>
+
+            <div class="related-more">
+                <a href="products.html" class="secondary-btn">
+                    See all products
+                </a>
+            </div>
+        `;
+
+        productDetail.insertAdjacentElement("afterend", section);
+
+    } catch (error) {
+        console.warn("Related products error:", error);
+    }
+}

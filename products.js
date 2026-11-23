@@ -6,6 +6,7 @@
    ========================================== */
 
 import { db } from "./firebase.js";
+import { optimizeImage } from "./img-utils.js";
 
 import {
     ref,
@@ -141,9 +142,14 @@ function getCategoryLabel(category, subcategory) {
    ========================================== */
 
 function loadProducts() {
-    productsContainer.innerHTML = `
-        <p class="loading-message">Loading products...</p>
-    `;
+    productsContainer.innerHTML = Array.from({ length: 8 })
+        .map(() => `
+            <div class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+            </div>
+        `).join("");
 
     onValue(
         ref(db, "products"),
@@ -195,6 +201,11 @@ function loadProducts() {
                 const price = Number(product.price) || 0;
                 const oldPrice = Number(product.oldPrice) || 0;
                 const badge = String(product.badge || "");
+                const soldOut = product.soldOut === true;
+                const percentOff =
+                    oldPrice > price
+                        ? Math.round(((oldPrice - price) / oldPrice) * 100)
+                        : 0;
 
                 let images = [];
 
@@ -211,7 +222,7 @@ function loadProducts() {
                     images = [product.image];
                 }
 
-                const image = images[0] || "assets/logo.png";
+                const image = optimizeImage(images[0], 600) || "assets/logo-web.png";
 
                 /* Data attributes used by script.js filters */
                 card.dataset.productId = id;
@@ -225,7 +236,9 @@ function loadProducts() {
                         href="product.html?id=${encodeURIComponent(id)}"
                         class="product-card-link"
                     >
-                        <div class="product-image-wrap">
+                        <div class="product-image-wrap${soldOut ? " is-soldout" : ""}">
+                            ${soldOut ? `<span class="soldout-chip">Sold out</span>` : ""}
+                            ${percentOff >= 1 && !soldOut ? `<span class="off-chip off-chip-card">${percentOff}% off</span>` : ""}
                             ${
                                 badge
                                     ? `
@@ -262,19 +275,25 @@ function loadProducts() {
                                         : ""
                                 }
                             </div>
-
-                            <p class="product-category">
-                                ${escapeHtml(categoryLabel)}
-                            </p>
                         </div>
                     </a>
+
+                    <button type="button" class="fav-btn"
+                        data-fav-id="${escapeAttribute(id)}"
+                        data-fav-name="${escapeAttribute(name)}"
+                        data-fav-price="${price}"
+                        data-fav-image="${escapeAttribute(image)}"
+                        aria-label="Save ${escapeAttribute(name)} to favourites"
+                        aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </button>
                 `;
 
                 const productImage =
                     card.querySelector(".product-image");
 
                 productImage.addEventListener("error", () => {
-                    productImage.src = "assets/logo.png";
+                    productImage.src = "assets/logo-web.png";
                 }, { once: true });
 
                 productsContainer.appendChild(card);

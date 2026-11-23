@@ -1,5 +1,6 @@
 
 import { db } from "./firebase.js";
+import { optimizeImage } from "./img-utils.js";
 
 import {
     ref,
@@ -58,14 +59,14 @@ function createGalleryCard(item) {
     const image = document.createElement("img");
 
     image.className = "gallery-card-image";
-    image.src = item.image;
+    image.src = optimizeImage(item.image, 700);
     image.alt = item.title || "Baby Kid Gallery";
     image.loading = "lazy";
 
     image.addEventListener("click", () => {
         if (!lightbox || !lightboxImage) return;
 
-        lightboxImage.src = item.image;
+        lightboxImage.src = optimizeImage(item.image, 1600);
         lightbox.classList.add("visible");
     });
 
@@ -193,6 +194,12 @@ if (galleryGrid) {
                         (Number(a.createdAt) || 0)
                     );
                 });
+
+            const limit = Number(galleryGrid.dataset.limit) || 0;
+
+            if (limit > 0) {
+                galleryItems.splice(limit);
+            }
 
             if (galleryItems.length === 0) {
                 showGalleryMessage(

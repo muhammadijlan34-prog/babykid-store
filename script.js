@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mapBtn) {
         mapBtn.addEventListener("click", () => {
             const mapsUrl =
-                "https://www.google.com/maps/search/?api=1&query=Baby+Kid+Airport+Road+Aikkarappady+Kondotty+Malappuram+Kerala";
+                "https://maps.app.goo.gl/fc6ub5tWwsDwVhcx9";
 
             window.open(
                 mapsUrl,
@@ -150,6 +150,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "";
 
         let visibleCount = 0;
+        let shownCount = 0;
+
+        const limit =
+            productGrid
+                ? Number(productGrid.dataset.limit) || 0
+                : 0;
 
         products.forEach(product => {
             const category =
@@ -219,8 +225,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 searchableText.includes(searchText);
 
             if (categoryMatch && searchMatch) {
-                product.style.display = "";
                 visibleCount++;
+
+                if (limit && shownCount >= limit) {
+                    product.style.display = "none";
+                } else {
+                    product.style.display = "";
+                    shownCount++;
+                }
             } else {
                 product.style.display = "none";
             }
@@ -528,3 +540,18 @@ Thank you.`;
     filterProducts();
 
 });
+
+
+/* =========================================================
+   SERVICE WORKER (PWA)
+   ========================================================= */
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("service-worker.js")
+            .catch(error => {
+                console.warn("Service worker not registered:", error);
+            });
+    });
+}
