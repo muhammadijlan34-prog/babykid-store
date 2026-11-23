@@ -11,8 +11,8 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f8f9fc;
-    color: #172033;
+    background: #fcfaf8;
+    color: #20252a;
     min-height: 100vh;
 }
 
@@ -53,7 +53,7 @@ a {
     justify-content: space-between;
 
     background: #ffffff;
-    border-bottom: 1px solid #e8ebf2;
+    border-bottom: 1px solid #f5eee5;
 }
 
 .add-product-header h1 {
@@ -69,11 +69,11 @@ a {
 .back-btn {
     padding: 10px 15px;
 
-    border: 1px solid #e1e5ec;
+    border: 1px solid #f2e7db;
     border-radius: 9px;
 
     background: #ffffff;
-    color: #50596a;
+    color: #645d56;
 
     font-size: 13px;
     font-weight: 700;
@@ -97,7 +97,7 @@ a {
 .form-card {
     padding: 30px;
 
-    border: 1px solid #e7eaf0;
+    border: 1px solid #f4ece3;
     border-radius: 20px;
 
     background: #ffffff;
@@ -129,7 +129,7 @@ a {
 
     margin-bottom: 7px;
 
-    color: #30394a;
+    color: #343d46;
 
     font-size: 13px;
     font-weight: 700;
@@ -142,13 +142,13 @@ a {
 
     padding: 12px 14px;
 
-    border: 1px solid #dfe3ea;
+    border: 1px solid #f0e5d9;
     border-radius: 10px;
 
     outline: none;
 
     background: #ffffff;
-    color: #20283a;
+    color: #272d33;
 
     font-size: 14px;
 
@@ -170,10 +170,10 @@ a {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #8b5cf6;
+    border-color: #b2a9a0;
 
     box-shadow:
-        0 0 0 4px rgba(109, 40, 217, 0.08);
+        0 0 0 4px rgba(42, 50, 58, 0.08);
 }
 
 
@@ -191,10 +191,10 @@ a {
 .image-upload {
     padding: 18px;
 
-    border: 1px dashed #d8dce5;
+    border: 1px dashed #ede0d0;
     border-radius: 12px;
 
-    background: #fafbfc;
+    background: #fdfbf9;
 
     text-align: center;
 }
@@ -233,7 +233,7 @@ a {
     border: 0;
     border-radius: 11px;
 
-    background: #6d28d9;
+    background: #2a3137;
     color: #ffffff;
 
     font-size: 14px;
@@ -245,7 +245,7 @@ a {
 }
 
 .submit-btn:hover {
-    background: #5b21b6;
+    background: #2a3137;
     transform: translateY(-1px);
 }
 
@@ -265,8 +265,8 @@ a {
 
     border-radius: 10px;
 
-    background: #f3efff;
-    color: #5b21b6;
+    background: #fbf7f3;
+    color: #2a3137;
 
     text-align: center;
 
@@ -280,11 +280,11 @@ a {
 .add-product-footer {
     padding: 20px 5%;
 
-    border-top: 1px solid #e8ebf2;
+    border-top: 1px solid #f5eee5;
 
     background: #ffffff;
 
-    color: #8a91a0;
+    color: #9d958d;
 
     text-align: center;
 

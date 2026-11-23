@@ -15,8 +15,8 @@ body {
         Helvetica,
         sans-serif;
 
-    background: #f8f9fc;
-    color: #172033;
+    background: #fcfaf8;
+    color: #20252a;
 
     min-height: 100vh;
 }
@@ -59,12 +59,12 @@ button {
 
     background: #ffffff;
 
-    border-bottom: 1px solid #e8ebf2;
+    border-bottom: 1px solid #f5eee5;
 }
 
 .admin-header h1 {
     font-size: 24px;
-    color: #172033;
+    color: #20252a;
 }
 
 .admin-header p {
@@ -85,11 +85,11 @@ button {
 
     padding: 0 17px;
 
-    border: 1px solid #e1e5ec;
+    border: 1px solid #f2e7db;
     border-radius: 9px;
 
     background: #ffffff;
-    color: #4c5565;
+    color: #605851;
 
     font-size: 13px;
     font-weight: 700;
@@ -98,7 +98,7 @@ button {
 }
 
 .logout-btn:hover {
-    background: #f3f5f8;
+    background: #faf6f1;
 }
 
 
@@ -126,7 +126,7 @@ button {
 }
 
 .admin-welcome span {
-    color: #6d28d9;
+    color: #2a3137;
 
     font-size: 11px;
     font-weight: 800;
@@ -169,7 +169,7 @@ button {
 .admin-card {
     padding: 28px 24px;
 
-    border: 1px solid #e8ebf2;
+    border: 1px solid #f5eee5;
     border-radius: 18px;
 
     background: #ffffff;
@@ -186,7 +186,7 @@ button {
 .admin-card:hover {
     transform: translateY(-5px);
 
-    border-color: #d7c4f4;
+    border-color: #efdec9;
 
     box-shadow:
         0 15px 35px rgba(20, 30, 50, 0.09);
@@ -209,13 +209,13 @@ button {
 
     border-radius: 15px;
 
-    background: #f0e9ff;
+    background: #faf4ee;
 
     font-size: 24px;
 }
 
 .admin-card h3 {
-    color: #20283a;
+    color: #272d33;
 
     font-size: 18px;
 }
@@ -235,7 +235,7 @@ button {
 
     margin-top: 16px;
 
-    color: #6d28d9;
+    color: #2a3137;
 
     font-size: 12px;
     font-weight: 800;
@@ -249,11 +249,11 @@ button {
 .admin-footer {
     padding: 22px 5%;
 
-    border-top: 1px solid #e8ebf2;
+    border-top: 1px solid #f5eee5;
 
     background: #ffffff;
 
-    color: #8a91a0;
+    color: #9d958d;
 
     text-align: center;
 
@@ -318,3 +318,4 @@ button {
     }
 
 }
+[hidden] { display: none !important; }

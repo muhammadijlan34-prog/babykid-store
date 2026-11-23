@@ -9,6 +9,12 @@
     <title>Baby Kid | Admin Login</title>
 
     <link rel="stylesheet" href="login.css">
+    <link rel="manifest" href="admin.webmanifest">
+    <meta name="theme-color" content="#2b3239">
+    <link rel="icon" href="assets/icons/admin-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/admin-apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BK Admin">
 </head>
 
 <body>
@@ -18,7 +24,7 @@
         <section class="login-card">
 
             <div class="login-brand">
-                <div class="logo-circle">BK</div>
+                <div class="logo-circle"><img src="assets/bunny-white.png" alt="" class="login-bunny"></div>
 
                 <h1>Baby Kid</h1>
                 <p>Admin Panel</p>
@@ -81,6 +87,11 @@
                     </button>
 
                 </form>
+
+                <button type="button" id="install-admin-app" hidden
+                    style="margin-top:14px;width:100%;padding:12px;border:1px solid #d9d9d9;border-radius:12px;background:#fff;font:700 14px Arial,sans-serif;cursor:pointer;">
+                    Install Admin App
+                </button>
 
             </div>
 
@@ -209,5 +220,6 @@
 
     </script>
 
+    <script src="admin-pwa.js"></script>
 </body>
 </html>

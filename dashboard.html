@@ -14,17 +14,18 @@
         content="Baby Kid Admin Dashboard"
     >
 
-    <meta
-        name="theme-color"
-        content="#6d28d9"
-    >
-
     <title>Baby Kid | Admin Dashboard</title>
 
     <link
         rel="stylesheet"
         href="dashboard.css"
     >
+    <link rel="manifest" href="admin.webmanifest">
+    <meta name="theme-color" content="#2b3239">
+    <link rel="icon" href="assets/icons/admin-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/admin-apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BK Admin">
 </head>
 
 <body>
@@ -38,7 +39,7 @@
         <div class="topbar-brand">
 
             <img
-                src="assets/logo.png"
+                src="assets/logo-web.png"
                 alt="Baby Kid Logo"
                 class="dashboard-logo"
             >
@@ -198,6 +199,9 @@
             </div>
 
 
+            <input type="search" id="productSearch" placeholder="Search products by name"
+                style="width:100%;margin:0 0 16px;padding:13px 14px;border:1px solid #e6dccf;border-radius:12px;font-size:15px;box-sizing:border-box;background:#fff;">
+
             <div
                 id="productsList"
                 class="products-list"
@@ -233,6 +237,29 @@
 
         </section>
 
+
+        <section class="card banner-card" id="banner-card" style="margin-top:25px;">
+            <h2 style="margin:0 0 6px;">Offer banner</h2>
+            <p style="margin:0 0 16px;color:#777;font-size:14px;">
+                A short line shown at the very top of the website (for example for Onam or Eid offers).
+            </p>
+
+            <input type="text" id="banner-text" maxlength="90"
+                placeholder="e.g. Onam offers: 20% off on all frocks"
+                style="width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-size:15px;box-sizing:border-box;">
+
+            <label style="display:flex;align-items:center;gap:10px;margin:14px 0;cursor:pointer;">
+                <input type="checkbox" id="banner-active" style="width:20px;height:20px;">
+                Show the banner on the website
+            </label>
+
+            <button type="button" id="banner-save"
+                style="padding:12px 22px;border:0;border-radius:12px;background:#2b3239;color:#fff;font-weight:700;font-size:15px;cursor:pointer;">
+                Save banner
+            </button>
+            <span id="banner-status" style="margin-left:12px;font-size:14px;color:#777;"></span>
+        </section>
+
     </main>
 
 
@@ -245,6 +272,8 @@
         src="dashboard.js"
     ></script>
 
+    <script type="module" src="banner-admin.js"></script>
+    <script src="admin-pwa.js"></script>
 </body>
 
 </html>

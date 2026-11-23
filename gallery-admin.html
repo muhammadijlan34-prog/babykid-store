@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#6d28d9">
-
     <title>Manage Gallery | Baby Kid</title>
 
     <link rel="stylesheet" href="admin.css">
@@ -29,7 +27,7 @@
 
         .gallery-admin-top h2 {
             margin: 0 0 6px;
-            color: #24163b;
+            color: #23292e;
         }
 
         .gallery-admin-top p {
@@ -39,7 +37,7 @@
         }
 
         .gallery-back-link {
-            color: #6d28d9;
+            color: #2a3137;
             font-weight: 700;
             text-decoration: none;
         }
@@ -47,7 +45,7 @@
         .gallery-form-card,
         .gallery-list-card {
             background: #fff;
-            border: 1px solid #eee6f8;
+            border: 1px solid #f8f0e6;
             border-radius: 18px;
             padding: 24px;
             margin-bottom: 25px;
@@ -57,7 +55,7 @@
         .gallery-form-card h3,
         .gallery-list-card h3 {
             margin: 0 0 20px;
-            color: #30243e;
+            color: #2a3138;
         }
 
         .gallery-form {
@@ -71,7 +69,7 @@
         }
 
         .gallery-field label {
-            color: #30243e;
+            color: #2a3138;
             font-size: 13px;
             font-weight: 700;
         }
@@ -82,7 +80,7 @@
             box-sizing: border-box;
             width: 100%;
             padding: 13px;
-            border: 1px solid #ddd4e9;
+            border: 1px solid #f0e0cd;
             border-radius: 10px;
             background: #fff;
             font: inherit;
@@ -98,11 +96,11 @@
         .gallery-field select:focus,
         .gallery-field textarea:focus {
             outline: none;
-            border-color: #8b5cf6;
+            border-color: #b2a9a0;
         }
 
         .gallery-optional {
-            color: #8b5cf6;
+            color: #b2a9a0;
             font-size: 11px;
             font-weight: 600;
             margin-left: 5px;
@@ -144,7 +142,7 @@
         }
 
         .gallery-submit-btn {
-            background: #6d28d9;
+            background: #2a3137;
             color: #fff;
         }
 
@@ -154,8 +152,8 @@
         }
 
         .gallery-cancel-btn {
-            background: #eee8f7;
-            color: #4c3470;
+            background: #f8f0e7;
+            color: #5a524a;
             display: none;
         }
 
@@ -165,20 +163,58 @@
 
         .gallery-admin-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (min-width: 900px) {
+            .gallery-admin-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+        }
+
+        .gallery-admin-thumb { position: relative; }
+
+        .icon-btn {
+            position: absolute;
+            top: 8px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .icon-left  { left: 8px;  background: #2a323a; color: #fff; }
+        .icon-right { right: 8px; background: #fff; color: #d93f3f; }
+        .icon-btn.is-busy { opacity: 0.5; pointer-events: none; }
+
+        .admin-chip {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(35, 42, 49, 0.9);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 800;
         }
 
         .gallery-admin-item {
             overflow: hidden;
-            border: 1px solid #eee6f8;
+            border: 1px solid #f8f0e6;
             border-radius: 14px;
             background: #fff;
         }
 
         .gallery-admin-item img {
             width: 100%;
-            height: 190px;
+            aspect-ratio: 1 / 1;
+            height: auto;
             object-fit: cover;
             display: block;
         }
@@ -189,7 +225,7 @@
 
         .gallery-admin-item-content h4 {
             margin: 0 0 7px;
-            color: #30243e;
+            color: #2a3138;
         }
 
         .gallery-admin-item-content p {
@@ -213,12 +249,12 @@
             cursor: pointer;
         }
 
-        .gallery-edit-btn {
-            background: #eee8ff;
-            color: #6d28d9;
+        .gallery-admin-item .gallery-edit-btn {
+            background: #faf4ed;
+            color: #2a3137;
         }
 
-        .gallery-delete-btn {
+        .gallery-admin-item .gallery-delete-btn {
             background: #fff0f0;
             color: #d12d45;
         }
@@ -226,8 +262,8 @@
         .gallery-status {
             padding: 12px;
             border-radius: 9px;
-            background: #f5f0ff;
-            color: #59349b;
+            background: #fcf8f3;
+            color: #72675d;
             font-size: 13px;
             display: none;
         }
@@ -250,10 +286,16 @@
             }
 
             .gallery-admin-item img {
-                height: 170px;
+                height: auto;
             }
         }
     </style>
+    <link rel="manifest" href="admin.webmanifest">
+    <meta name="theme-color" content="#2b3239">
+    <link rel="icon" href="assets/icons/admin-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/admin-apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BK Admin">
 </head>
 
 <body>
@@ -385,6 +427,14 @@
                     </select>
                 </div>
 
+                <div class="gallery-field">
+                    <label for="gallery-featured" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                        <input type="checkbox" id="gallery-featured" style="width:20px;height:20px;">
+                        Show this photo on the home page
+                        <span class="gallery-optional">Optional</span>
+                    </label>
+                </div>
+
                 <div
                     id="gallery-status"
                     class="gallery-status"
@@ -435,5 +485,6 @@
 
     <script type="module" src="gallery-admin.js"></script>
 
+    <script src="admin-pwa.js"></script>
 </body>
 </html>

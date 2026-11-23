@@ -21,11 +21,11 @@ body {
     background:
         linear-gradient(
             135deg,
-            #f4f7fb,
-            #e8eef7
+            #fbf8f4,
+            #f6f0e9
         );
 
-    color: #172033;
+    color: #20252a;
 }
 
 
@@ -78,7 +78,7 @@ body {
 
     border-radius: 50%;
 
-    background: #172033;
+    background: #20252a;
 
     color: #ffffff;
 
@@ -94,14 +94,14 @@ body {
 
     font-weight: 800;
 
-    color: #172033;
+    color: #20252a;
 }
 
 
 .login-brand p {
     margin-top: 5px;
 
-    color: #718096;
+    color: #8d837a;
 
     font-size: 14px;
 }
@@ -116,12 +116,12 @@ body {
 
     margin-bottom: 8px;
 
-    color: #172033;
+    color: #20252a;
 }
 
 
 .login-subtitle {
-    color: #718096;
+    color: #8d837a;
 
     font-size: 14px;
 
@@ -149,7 +149,7 @@ body {
 
     font-weight: 600;
 
-    color: #263248;
+    color: #2f373f;
 }
 
 
@@ -160,7 +160,7 @@ body {
 
     padding: 0 14px;
 
-    border: 1px solid #d7deea;
+    border: 1px solid #eee2d3;
 
     border-radius: 10px;
 
@@ -168,7 +168,7 @@ body {
 
     background: #ffffff;
 
-    color: #172033;
+    color: #20252a;
 
     font-size: 15px;
 
@@ -179,7 +179,7 @@ body {
 
 
 .form-group input:focus {
-    border-color: #172033;
+    border-color: #20252a;
 
     box-shadow:
         0 0 0 3px rgba(23, 32, 51, 0.08);
@@ -208,7 +208,7 @@ body {
 
     border-radius: 10px;
 
-    background: #172033;
+    background: #20252a;
 
     color: #ffffff;
 
@@ -252,7 +252,7 @@ body {
 
 
 .login-footer a {
-    color: #53657f;
+    color: #716961;
 
     text-decoration: none;
 
@@ -295,3 +295,14 @@ body {
     }
 
 }
+
+.login-bunny { width: 34px; height: auto; transform-origin: 50% 100%; animation: loginWiggle 3.2s ease-in-out infinite; }
+@keyframes loginWiggle {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    70% { transform: rotate(-10deg); }
+    80% { transform: rotate(9deg); }
+    90% { transform: rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .login-bunny { animation: none; } }
+
+[hidden] { display: none !important; }
