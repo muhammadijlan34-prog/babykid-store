@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Rewards | Baby Kid Admin</title>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js">
+    <link rel="manifest" href="admin.webmanifest">
+    <meta name="theme-color" content="#2a323a">
+    <link rel="icon" href="assets/icons/admin-192.png">
+    <link rel="apple-touch-icon" href="assets/icons/admin-apple-touch-icon.png">
+    <link rel="stylesheet" href="loyalty-admin.css">
+</head>
+<body>
+
+<header class="top">
+    <div class="stickyback">
+        <a class="iconbtn" href="dashboard.html" aria-label="Back to dashboard">
+            <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <h1>Rewards</h1>
+    </div>
+    <span class="iconbtn" id="open-add" role="button" tabindex="0" aria-label="Add a purchase" style="background:var(--ch);color:#fff;border-color:var(--ch);cursor:pointer">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </span>
+</header>
+
+<main class="wrap" style="padding:16px">
+
+    <!-- ADD / APPROVE -->
+    <section class="box" id="add-box" hidden>
+        <h3>Add a purchase</h3>
+        <p class="hint">Paste the customer's WhatsApp claim and the fields fill in by themselves. Check the bill book, then approve.</p>
+
+        <textarea class="inp" id="paste-text" placeholder="Paste the REWARD CLAIM message here"></textarea>
+        <div class="acts">
+            <button type="button" class="btn sm ghost" id="paste-btn">Paste from clipboard</button>
+            <button type="button" class="btn sm ghost" id="parse-btn">Fill fields</button>
+        </div>
+
+        <label class="fl">Name</label>
+        <input class="inp" id="f-name" type="text" placeholder="Customer name">
+        <label class="fl">Phone</label>
+        <input class="inp" id="f-phone" type="tel" inputmode="numeric" placeholder="10-digit phone number">
+        <div class="grid2">
+            <div><label class="fl">Bill no.</label><input class="inp" id="f-bill" type="text" placeholder="Bill number"></div>
+            <div><label class="fl">Amount (₹)</label><input class="inp" id="f-amount" type="number" inputmode="numeric" placeholder="Bill amount"></div>
+        </div>
+
+        <label class="chk"><input type="checkbox" id="f-newborn"> Newborn items only (do not count)</label>
+        <label class="chk"><input type="checkbox" id="f-board"> Customer agreed to show name on the rewards board</label>
+
+        <div class="msg" id="add-msg"></div>
+
+        <div class="acts" style="margin-top:14px">
+            <button type="button" class="btn" id="approve-btn">Approve and add</button>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <div class="search" style="margin-top:14px">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="q" type="search" placeholder="Search by name or phone" style="flex:1;border:0;outline:0;background:none;font:500 15px Arial,sans-serif">
+    </div>
+
+    <div class="pillrow" id="filters">
+        <span class="pill on" data-f="all">All</span>
+        <span class="pill" data-f="ready">Free next</span>
+        <span class="pill" data-f="redeemed">Redeemed</span>
+    </div>
+
+    <div id="list"><p class="empty">Loading customers...</p></div>
+
+    <!-- SETTINGS -->
+    <details class="box" id="settings-box" style="margin-top:22px">
+        <summary>Offer settings</summary>
+        <p class="hint" style="margin-top:8px">These numbers are used on the website and here. Changing them updates everyone's progress.</p>
+        <div class="grid2">
+            <div><label class="fl">Purchases needed</label><input class="inp" id="s-required" type="number" inputmode="numeric"></div>
+            <div><label class="fl">Smallest bill that counts (₹)</label><input class="inp" id="s-min" type="number" inputmode="numeric"></div>
+            <div><label class="fl">Free value shown on site (₹)</label><input class="inp" id="s-public" type="number" inputmode="numeric"></div>
+            <div><label class="fl">Staff may allow up to (₹)</label><input class="inp" id="s-staff" type="number" inputmode="numeric"></div>
+        </div>
+        <label class="fl">Valid for (months, 0 = never expires)</label>
+        <input class="inp" id="s-valid" type="number" inputmode="numeric">
+        <div class="msg" id="s-msg"></div>
+        <div class="acts" style="margin-top:12px"><button type="button" class="btn" id="s-save">Save settings</button></div>
+    </details>
+
+</main>
+
+<script type="module" src="loyalty-admin.js"></script>
+<script src="admin-pwa.js"></script>
+</body>
+</html>
