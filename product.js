@@ -5,7 +5,7 @@
 // ==========================================
 
 import { db } from "./firebase.js";
-import { optimizeImage, originalImage } from "./img-utils.js";
+import { optimizeImage, originalImage, shortImageLink } from "./img-utils.js";
 
 import {
     ref,
@@ -18,6 +18,13 @@ import {
 // ==========================================
 
 const WHATSAPP_NUMBER = "919995953131";
+
+/* What is added at the end of the WhatsApp order message.
+   Two long links look heavy in the chat, so by default only the photo
+   link is sent (WhatsApp shows the photo itself). Set the product link
+   to true if you want it back. */
+const SHARE_PHOTO_LINK = true;
+const SHARE_PRODUCT_LINK = false;
 
 const FALLBACK_IMAGE = "assets/logo-web.png";
 
@@ -1923,12 +1930,16 @@ function setupProductInteractions(
                 `*Address:* ${encodeURIComponent(customerAddress)}%0A`;
 
 
-            message +=
-                `%0A*Product Link:*%0A${encodeURIComponent(productUrl)}%0A`;
+            if (SHARE_PRODUCT_LINK) {
+                message +=
+                    `%0A*Product Link:*%0A${encodeURIComponent(productUrl)}%0A`;
+            }
 
 
-            message +=
-                `%0A*Product Photo:*%0A${encodeURIComponent(originalImage(currentImage))}`;
+            if (SHARE_PHOTO_LINK) {
+                message +=
+                    `%0A*Photo:*%0A${encodeURIComponent(shortImageLink(currentImage))}`;
+            }
 
 
             // ==================================

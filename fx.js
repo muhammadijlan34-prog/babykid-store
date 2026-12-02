@@ -14,6 +14,92 @@
 
     var BUNNY = window.BUNNY_SRC || "assets/bunny.png";
 
+    /* ---------- 0. Bottom navigation bar (phones) ---------- */
+
+    (function () {
+        var path = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+        var otherPage = path === "gallery.html" || path === "products.html" || path === "product.html" || path === "rewards.html";
+        var base = otherPage ? "index.html" : "";
+
+        var ICONS = {
+            home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+            shop: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+            gallery: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+            contact: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+            rewards: '<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>'
+        };
+
+        var TABS = [
+            { key: "home", label: "Home", href: base + "#home" },
+            { key: "shop", label: "Shop", href: base + "#products" },
+            { key: "gallery", label: "Gallery", href: "gallery.html" },
+            { key: "rewards", label: "Rewards", href: "rewards.html" },
+            { key: "contact", label: "Contact", href: base + "#contact" }
+        ];
+
+        var bar = document.createElement("nav");
+        bar.className = "bottom-nav";
+        bar.setAttribute("aria-label", "Main");
+
+        TABS.forEach(function (tab) {
+            var a = document.createElement("a");
+            a.href = tab.href;
+            a.dataset.tab = tab.key;
+            a.innerHTML =
+                '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[tab.key] + '</svg>' +
+                '<span>' + tab.label + '</span>';
+            bar.appendChild(a);
+        });
+
+        document.body.appendChild(bar);
+        document.body.classList.add("has-bottom-nav");
+
+        function setActive(key) {
+            bar.querySelectorAll("a").forEach(function (a) {
+                var on = a.dataset.tab === key;
+                a.classList.toggle("on", on);
+                if (on) a.setAttribute("aria-current", "page");
+                else a.removeAttribute("aria-current");
+            });
+        }
+
+        if (path === "rewards.html") {
+            setActive("rewards");
+        } else if (path === "gallery.html") {
+            setActive("gallery");
+        } else if (path === "products.html" || path === "product.html") {
+            setActive("shop");
+        } else {
+            setActive("home");
+
+            var SECTIONS = { home: "home", products: "shop", gallery: "gallery", contact: "contact" };
+
+            if ("IntersectionObserver" in window) {
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting && SECTIONS[entry.target.id]) {
+                            setActive(SECTIONS[entry.target.id]);
+                        }
+                    });
+                }, { rootMargin: "-45% 0px -50% 0px" });
+
+                Object.keys(SECTIONS).forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) spy.observe(el);
+                });
+            }
+        }
+
+        /* used by the live preview, which shows several pages in one document */
+        window.addEventListener("bk:view", function (event) {
+            var name = event.detail;
+            if (name === "rewards") setActive("rewards");
+            else if (name === "gallery") setActive("gallery");
+            else if (name === "product") setActive("shop");
+            else setActive("home");
+        });
+    })();
+
     /* ---------- 1. Reveal on scroll ---------- */
 
     var REVEAL =
@@ -193,6 +279,62 @@
                 })(balloon);
         }
     }
+
+    /* confetti falling from the top and popping from both sides (rewards) */
+    function confettiRain() {
+        if (reduce) return;
+
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+
+        for (var i = 0; i < 70; i++) {
+            var piece = document.createElement("span");
+            piece.className = "confetti-piece";
+            piece.style.left = Math.random() * w + "px";
+            piece.style.background = COLORS[i % COLORS.length];
+            document.body.appendChild(piece);
+
+            var drift = (Math.random() - 0.5) * 140;
+
+            piece.animate([
+                { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+                { transform: "translate(" + drift + "px," + (h + 60) + "px) rotate(" + (360 + Math.random() * 540) + "deg)", opacity: 0.9 }
+            ], { duration: 2400 + Math.random() * 2200, delay: Math.random() * 700, easing: "cubic-bezier(.3,.2,.5,1)" })
+                .onfinish = (function (node) {
+                    return function () { node.remove(); };
+                })(piece);
+        }
+
+        [0.04, 0.96].forEach(function (side) {
+            for (var k = 0; k < 22; k++) {
+                var bit = document.createElement("span");
+                bit.className = "confetti-piece";
+                bit.style.left = side * w + "px";
+                bit.style.top = h * 0.55 + "px";
+                bit.style.background = COLORS[k % COLORS.length];
+                document.body.appendChild(bit);
+
+                var dir = side < 0.5 ? 1 : -1;
+                var dx = dir * (80 + Math.random() * 220);
+                var up = -(160 + Math.random() * 260);
+
+                bit.animate([
+                    { transform: "translate(0,0) rotate(0deg)", opacity: 1, offset: 0 },
+                    { transform: "translate(" + dx * 0.6 + "px," + up + "px) rotate(200deg)", opacity: 1, offset: 0.45 },
+                    { transform: "translate(" + dx + "px," + (h * 0.5) + "px) rotate(520deg)", opacity: 0, offset: 1 }
+                ], { duration: 1700 + Math.random() * 700, easing: "ease-out" })
+                    .onfinish = (function (node) {
+                        return function () { node.remove(); };
+                    })(bit);
+            }
+        });
+    }
+
+    window.addEventListener("bk:celebrate", function (event) {
+        var target = event.detail && event.detail.target;
+        confettiRain();
+        celebrate(target);
+    });
 
     window.addEventListener("bk:order", function (event) {
         var form = event.detail && event.detail.target;

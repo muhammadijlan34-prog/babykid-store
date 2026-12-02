@@ -14,9 +14,34 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("splash-screen");
 
     if (splashScreen) {
-        setTimeout(() => {
-            splashScreen.classList.add("hidden");
-        }, 1800);
+        const skip =
+            document.documentElement.classList.contains("no-splash") ||
+            (window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        if (skip) {
+            splashScreen.remove();
+        } else {
+            try {
+                sessionStorage.setItem("bk-splash", "1");
+            } catch (error) { /* ignore */ }
+
+            let opened = false;
+
+            const openSplash = () => {
+                if (opened) return;
+                opened = true;
+
+                splashScreen.classList.add("open");
+
+                setTimeout(() => splashScreen.remove(), 1000);
+            };
+
+            setTimeout(openSplash, 1300);
+
+            /* touching the screen opens it straight away */
+            splashScreen.addEventListener("pointerdown", openSplash);
+        }
     }
 
 

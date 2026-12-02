@@ -1,5 +1,6 @@
 
 import { db } from "./firebase.js";
+import { onValueCached } from "./fast-data.js";
 import { optimizeImage } from "./img-utils.js";
 
 import {
@@ -162,7 +163,7 @@ function showGalleryMessage(message) {
 if (galleryGrid) {
     const galleryRef = ref(db, "gallery");
 
-    onValue(
+    onValueCached(
         galleryRef,
         (snapshot) => {
             const data = snapshot.val();

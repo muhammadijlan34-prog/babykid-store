@@ -1,5 +1,6 @@
 
 import { auth, db } from "./firebase.js";
+import { onValueCached } from "./fast-data.js";
 
 import {
     onAuthStateChanged
@@ -270,7 +271,7 @@ function loadGalleryPhotos() {
 
     const galleryRef = ref(db, "gallery");
 
-    onValue(
+    onValueCached(
         galleryRef,
 
         (snapshot) => {

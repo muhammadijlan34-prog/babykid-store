@@ -5,6 +5,7 @@
 // ==========================================
 
 import { auth, db } from "./firebase.js";
+import { onValueCached } from "./fast-data.js";
 import { optimizeImage } from "./img-utils.js";
 
 import {
@@ -139,7 +140,7 @@ function loadProducts() {
         ref(db, "products");
 
 
-    onValue(
+    onValueCached(
         productsRef,
 
         (snapshot) => {

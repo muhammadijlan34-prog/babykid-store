@@ -1,4 +1,5 @@
 import { db } from "./firebase.js";
+import { onValueCached } from "./fast-data.js";
 import { optimizeImage } from "./img-utils.js";
 
 import {
@@ -10,7 +11,7 @@ const image = document.getElementById("gallery-feature-img");
 const countLabel = document.getElementById("gallery-feature-count");
 
 if (image) {
-    onValue(
+    onValueCached(
         ref(db, "gallery"),
         (snapshot) => {
             const data = snapshot.val();
@@ -36,6 +37,35 @@ if (image) {
                 items[0];
 
             image.src = optimizeImage(chosen.image, 900);
+
+            const strip = document.getElementById("gallery-strip");
+            const track = document.getElementById("gallery-strip-track");
+
+            if (strip && track && items.length >= 3) {
+                track.innerHTML = "";
+
+                items.slice(0, 8).forEach((item) => {
+                    const link = document.createElement("a");
+                    link.href = "gallery.html";
+                    link.className = "gs-item";
+
+                    const thumb = document.createElement("img");
+                    thumb.src = optimizeImage(item.image, 300);
+                    thumb.alt = item.title || "Baby Kid customer photo";
+                    thumb.loading = "lazy";
+
+                    link.appendChild(thumb);
+                    track.appendChild(link);
+                });
+
+                const more = document.createElement("a");
+                more.href = "gallery.html";
+                more.className = "gs-more";
+                more.innerHTML = "<span>See all</span><b>→</b>";
+                track.appendChild(more);
+
+                strip.hidden = false;
+            }
 
             if (countLabel) {
                 countLabel.textContent =
