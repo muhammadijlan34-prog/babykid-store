@@ -33,3 +33,11 @@ export function optimizeImage(url, width) {
         CLOUDINARY_UPLOAD + "f_auto,q_auto,c_limit,w_" + width + "/"
     );
 }
+
+/* shortest working link to the original photo (no size options, no version),
+   used when a photo link is sent on WhatsApp */
+export function shortImageLink(url) {
+    if (!isCloudinary(url)) return url;
+
+    return originalImage(url).replace(/\/v\d+\//, "/");
+}
