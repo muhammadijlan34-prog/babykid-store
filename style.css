@@ -3374,3 +3374,18 @@ html.no-splash .hero-visual { animation-delay: 1s; }
 .rp-go { font-size: 22px; color: #f0b070; animation: arrowNudge 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .rp-go { animation: none; } }
 
+
+
+/* rewards: bill form */
+.rw-claimbox{margin-top:16px;border-top:1px dashed #f0e6da;padding-top:14px}
+.rw-claimbox summary{list-style:none;cursor:pointer;text-align:center;color:#128c4a;font:800 15px Arial,sans-serif;padding:10px;border-radius:12px;background:#f2fbf5;border:1.5px solid #bfeccf}
+.rw-claimbox summary::-webkit-details-marker{display:none}
+.rw-claimbox[open] summary{margin-bottom:14px}
+#rw-claim-form{display:grid;gap:10px}
+.rw-hint{color:#6f7479;font-size:13px;line-height:1.5}
+.rw-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rw-chk{display:flex;align-items:center;gap:10px;font:600 14px Arial,sans-serif;color:#232a31;cursor:pointer}
+.rw-chk input{width:20px;height:20px;accent-color:#d9822b}
+.rw-input.bad{border-color:#d93f3f;background:#fff5f5}
+.rw-formmsg{color:#d93f3f;font:700 13px Arial,sans-serif;min-height:0}
+#rw-claim-form .rw-claim{background:#25d366;border-color:#25d366;color:#fff}
