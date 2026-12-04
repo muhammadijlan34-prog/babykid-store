@@ -76,114 +76,43 @@
 
     <main class="dashboard">
 
+        <!-- Welcome -->
+        <section class="ad-hello">
+            <div>
+                <small>BABY KID ADMIN</small>
+                <h2>Welcome back</h2>
+                <p>Manage products, photos and rewards from one place.</p>
+            </div>
+            <img src="assets/bunny-white.png" alt="">
+        </section>
+
         <!-- Statistics -->
-
-        <section class="stats-grid">
-
-            <article class="card stat-card">
-
-                <span class="card-label">
-                    Products
-                </span>
-
-                <strong id="totalProducts">
-                    0
-                </strong>
-
-                <p>
-                    Total products
-                </p>
-
-            </article>
-
-
-            <article class="card stat-card">
-
-                <span class="card-label">
-                    Orders
-                </span>
-
-                <strong>
-                    0
-                </strong>
-
-                <p>
-                    Coming soon
-                </p>
-
-            </article>
-
-
-            <article class="card stat-card">
-
-                <span class="card-label">
-                    Customers
-                </span>
-
-                <strong>
-                    0
-                </strong>
-
-                <p>
-                    Coming soon
-                </p>
-
-            </article>
-
+        <section class="ad-stats">
+            <article class="ad-stat"><b id="totalProducts">0</b><span>Products</span></article>
+            <article class="ad-stat"><b id="totalGallery">0</b><span>Gallery photos</span></article>
+            <article class="ad-stat hot"><b id="totalCustomers">0</b><span>Reward customers</span></article>
         </section>
 
-
-        <!-- Quick Actions -->
-
-        <section class="quick-actions">
-
-            <div class="section-heading">
-
-                <span>
-                    Management
-                </span>
-
-                <h2>
-                    Quick Actions
-                </h2>
-
-            </div>
-
-
-            <div class="action-grid">
-
-                <article class="card action-card">
-
-                    <div class="action-icon">
-                        ＋
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Add Product
-                        </h3>
-
-                        <p>
-                            Add a new product
-                            to Baby Kid.
-                        </p>
-
-                    </div>
-
-                    <button
-                        type="button"
-                        id="addProductBtn"
-                    >
-                        Add Product
-                    </button>
-
-                </article>
-
-            </div>
-
+        <!-- Quick actions -->
+        <div class="ad-sec"><h3>Quick actions</h3></div>
+        <section class="ad-tiles">
+            <a class="ad-tile main" id="addProductBtn" href="add-product.html">
+                <span class="ad-ic"><svg class="ad-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                <b>Add product</b><span>New dress or item</span>
+            </a>
+            <a class="ad-tile" href="gallery-admin.html">
+                <span class="ad-ic"><svg class="ad-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+                <b>Gallery</b><span>Add customer photos</span>
+            </a>
+            <a class="ad-tile" href="loyalty-admin.html">
+                <span class="ad-ic"><svg class="ad-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+                <b>Rewards</b><span>Record a purchase</span>
+            </a>
+            <a class="ad-tile" href="#banner-card">
+                <span class="ad-ic"><svg class="ad-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                <b>Offer banner</b><span>Shown on home page</span>
+            </a>
         </section>
-
 
         <!-- Products -->
 
@@ -243,18 +172,6 @@
 
             </div>
 
-        </section>
-
-
-        <section class="card" style="margin-top:25px;">
-            <h2 style="margin:0 0 6px;">Rewards</h2>
-            <p style="margin:0 0 16px;color:#777;font-size:14px;">
-                Record customer purchases, see who gets a free item next, and notify them on WhatsApp.
-            </p>
-            <a href="loyalty-admin.html"
-               style="display:inline-block;padding:12px 22px;border-radius:12px;background:#2a323a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;">
-                Open Rewards
-            </a>
         </section>
 
         <section class="card banner-card" id="banner-card" style="margin-top:25px;">

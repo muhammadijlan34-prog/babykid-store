@@ -111,10 +111,24 @@
                         <button class="rw-go" type="submit">Check</button>
                     </form>
                     <div class="rw-res" id="rw-result" hidden></div>
-                    <p class="rw-or">Bought something and not added yet?</p>
-                    <button type="button" class="rw-claim" id="rw-claim">Send your bill on WhatsApp</button>
+                    <details class="rw-claimbox" id="rw-claimbox">
+                        <summary>Bought something? Add your bill</summary>
+                        <form id="rw-claim-form" autocomplete="off" novalidate>
+                            <p class="rw-hint">Fill every field. Tapping the button opens WhatsApp with your message ready, you only press Send.</p>
+                            <input class="rw-input" id="cl-name" type="text" placeholder="Name (as on your bill)" required>
+                            <input class="rw-input" id="cl-phone" type="tel" inputmode="numeric" placeholder="Phone number" required>
+                            <div class="rw-two">
+                                <input class="rw-input" id="cl-bill" type="text" placeholder="Bill number" required>
+                                <input class="rw-input" id="cl-amount" type="number" inputmode="numeric" placeholder="Bill amount (₹)" required>
+                            </div>
+                            <label class="rw-chk"><input type="checkbox" id="cl-board"> Show my name on the rewards board</label>
+                            <div class="rw-formmsg" id="cl-msg" role="alert"></div>
+                            <button type="submit" class="rw-claim">Send on WhatsApp</button>
+                        </form>
+                    </details>
                 </div>
             </div>
+
 
             <!-- HOW IT WORKS -->
             <section class="rw-sec">
@@ -122,7 +136,7 @@
                 <p class="sub">Simple. No app, no login.</p>
                 <div class="rw-steps">
                     <div class="rw-step"><div class="n">1</div><b>Shop with us</b><span>Buy from Baby Kid (shop or WhatsApp order) and keep your bill.</span></div>
-                    <div class="rw-step"><div class="n">2</div><b>We add your purchase</b><span>Tell us your name and phone at billing, or send your bill number on WhatsApp.</span></div>
+                    <div class="rw-step"><div class="n">2</div><b>We add your purchase</b><span>Tell us your name and phone at billing, or add your bill on this page.</span></div>
                     <div class="rw-step"><div class="n">3</div><b>Next one is free</b><span>After <span data-rw="required">5</span> purchases your next purchase is free, up to ₹<span data-rw="value">1000</span>.</span></div>
                 </div>
             </section>
