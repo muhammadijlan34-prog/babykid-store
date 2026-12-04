@@ -21,7 +21,6 @@ const form = document.getElementById("rw-form");
 const nameInput = document.getElementById("rw-name");
 const phoneInput = document.getElementById("rw-phone");
 const resultBox = document.getElementById("rw-result");
-const claimBtn = document.getElementById("rw-claim");
 const boardSection = document.getElementById("rw-board-section");
 const boardEl = document.getElementById("rw-board");
 
@@ -150,17 +149,67 @@ form?.addEventListener("submit", async (event) => {
     }
 });
 
-/* ---------- send my bill on WhatsApp ---------- */
+/* ---------- send my bill on WhatsApp (typed here, not in WhatsApp) ---------- */
 
-claimBtn?.addEventListener("click", () => {
+const claimForm = document.getElementById("rw-claim-form");
+const claimMsg = document.getElementById("cl-msg");
+
+/* start from what was typed in the check form */
+document.getElementById("rw-claimbox")?.addEventListener("toggle", (event) => {
+    if (!event.target.open) return;
+
+    if (!document.getElementById("cl-name").value) {
+        document.getElementById("cl-name").value = nameInput.value;
+    }
+
+    if (!document.getElementById("cl-phone").value) {
+        document.getElementById("cl-phone").value = phoneInput.value;
+    }
+});
+
+claimForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const fields = {
+        name: document.getElementById("cl-name"),
+        phone: document.getElementById("cl-phone"),
+        bill: document.getElementById("cl-bill"),
+        amount: document.getElementById("cl-amount")
+    };
+
+    const name = fields.name.value.trim();
+    const phone = cleanPhone(fields.phone.value);
+    const bill = fields.bill.value.trim();
+    const amount = Number(fields.amount.value);
+
+    const bad = {
+        name: !name,
+        phone: !phone,
+        bill: !bill,
+        amount: !(amount > 0)
+    };
+
+    Object.keys(fields).forEach((key) => {
+        fields[key].classList.toggle("bad", bad[key]);
+    });
+
+    if (Object.values(bad).some(Boolean)) {
+        claimMsg.textContent =
+            "Please fill your name, a 10-digit phone number, bill number and amount.";
+        return;
+    }
+
+    claimMsg.textContent = "";
+
+    const board = document.getElementById("cl-board").checked ? "Yes" : "No";
+
     const text =
         "*REWARD CLAIM*\n\n" +
-        "Name: " + nameInput.value.trim() + "\n" +
-        "Phone: " + phoneInput.value.trim() + "\n" +
-        "Bill No: \n" +
-        "Amount: \n" +
-        "Show my name on rewards board (Yes/No): No\n\n" +
-        "(Please fill every line before sending.)";
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Bill No: " + bill + "\n" +
+        "Amount: " + amount + "\n" +
+        "Show my name on rewards board (Yes/No): " + board;
 
     window.open(
         "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text),

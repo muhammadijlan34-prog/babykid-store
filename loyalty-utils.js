@@ -7,7 +7,7 @@ export const LOYALTY_DEFAULTS = {
     minBill: 700,         /* smallest bill that counts */
     publicValue: 1000,    /* free item value shown on the website */
     staffValue: 1500,     /* highest value staff may allow (admin only) */
-    validityMonths: 24    /* 0 = never expires */
+    validityMonths: 0     /* 0 = never expires */
 };
 
 /* last 10 digits of a phone number, or "" if it does not look valid */
