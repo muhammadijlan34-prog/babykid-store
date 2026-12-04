@@ -48,6 +48,9 @@ onAuthStateChanged(auth, (user) => {
         return;
     }
 
+    loadCounters();
+
+
     loadProducts();
 
 });
@@ -353,4 +356,42 @@ if (totalProducts) {
         }
     );
 
+}
+
+// ==========================================
+// COUNTERS (gallery photos, reward customers)
+// ==========================================
+
+function loadCounters() {
+
+    const galleryEl = document.getElementById("totalGallery");
+    const customersEl = document.getElementById("totalCustomers");
+
+    onValueCached(
+        ref(db, "gallery"),
+        (snapshot) => {
+            if (galleryEl) {
+                galleryEl.textContent =
+                    Object.keys(snapshot.val() || {}).length;
+            }
+        },
+        () => {}
+    );
+
+    /* private data: read directly, never cached on the phone */
+    onValue(
+        ref(db, "loyalty/customers"),
+        (snapshot) => {
+            let total = 0;
+
+            Object.values(snapshot.val() || {}).forEach((byName) => {
+                total += Object.keys(byName || {}).length;
+            });
+
+            if (customersEl) customersEl.textContent = total;
+        },
+        () => {
+            if (customersEl) customersEl.textContent = "–";
+        }
+    );
 }
