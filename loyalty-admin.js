@@ -223,7 +223,10 @@ function cardHtml(p) {
         '<div class="cust ' + (ready ? "ready" : "") + '" data-p="' + esc(p.phone) + '" data-k="' + esc(p.key) + '">' +
         '<div class="ch"><span class="av">' + esc(String(p.name || "?").charAt(0).toUpperCase()) +
         "</span><div><b>" + esc(p.name) + "</b><span>" + esc(p.phone) + "</span></div>" +
-        (ready ? '<span class="tagr">FREE NEXT</span>' : "") + "</div>" +
+        (ready ? '<span class="tagr">FREE NEXT</span>' : "") +
+        '<button type="button" class="kebab" data-act="menu" aria-label="More options" aria-haspopup="true">⋮</button>' +
+        '<div class="kmenu" hidden><button type="button" data-act="delete">Delete customer</button></div>' +
+        "</div>" +
         '<div class="dots">' + dots + "<small>" + shown + "/" + req + " purchases</small></div>" +
         (ready
             ? '<div class="ready-note">Staff may allow up to ₹' + esc(settings.staffValue) + "</div>"
@@ -256,6 +259,15 @@ listEl.addEventListener("click", async (event) => {
     if (!rec) return;
 
     const act = el.dataset.act;
+
+    if (act === "menu") {
+        const menu = card.querySelector(".kmenu");
+        const wasHidden = menu.hidden;
+
+        document.querySelectorAll(".kmenu").forEach((m) => { m.hidden = true; });
+        menu.hidden = !wasHidden;
+        return;
+    }
 
     if (act === "hist") {
         const box = card.querySelector(".hist");
@@ -308,6 +320,19 @@ listEl.addEventListener("click", async (event) => {
             mirror(updates, phone, key, merged);
         }
 
+        if (act === "delete") {
+            const ok = window.confirm(
+                "Delete " + rec.name + " (" + phone + ") and all their purchases?\n" +
+                "This cannot be undone."
+            );
+
+            if (!ok) return;
+
+            updates[base] = null;
+            updates["loyaltyPublic/" + phone + "/" + key] = null;
+            if (rec.boardId) updates["loyaltyBoard/" + rec.boardId] = null;
+        }
+
         if (act === "del") {
             if (!window.confirm("Delete this purchase?")) return;
 
@@ -326,6 +351,13 @@ listEl.addEventListener("click", async (event) => {
     } catch (error) {
         console.error(error);
         window.alert("Could not save: " + error.message);
+    }
+});
+
+/* tapping anywhere else closes an open three-dot menu */
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".kebab") && !event.target.closest(".kmenu")) {
+        document.querySelectorAll(".kmenu").forEach((m) => { m.hidden = true; });
     }
 });
 
