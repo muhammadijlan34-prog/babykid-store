@@ -2,7 +2,7 @@
    Network-first: visitors always get the latest site when online,
    and the cached copy is used only when offline. */
 
-const CACHE_NAME = "baby-kid-v6";
+const CACHE_NAME = "baby-kid-v7";
 
 const CORE_FILES = [
     "./",

@@ -182,6 +182,16 @@ function loadProducts() {
                 const card = document.createElement("article");
                 card.className = "product-card";
 
+                /* remember this product so its page can open instantly */
+                card.addEventListener("click", () => {
+                    try {
+                        localStorage.setItem(
+                            "bk-product:" + id,
+                            JSON.stringify(product)
+                        );
+                    } catch (error) { /* storage full or blocked */ }
+                });
+
                 const category = normalizeCategory(
                     product.category
                 );

@@ -87,6 +87,22 @@ async function loadProduct() {
     }
 
 
+    /* 1. show the copy saved when the customer tapped the card (instant) */
+    const cacheKey = "bk-product:" + productId;
+    let shownJson = null;
+
+    try {
+        const cached = localStorage.getItem(cacheKey);
+
+        if (cached) {
+            renderProduct(JSON.parse(cached));
+            shownJson = cached;
+        }
+    } catch (error) {
+        shownJson = null;
+    }
+
+    /* 2. ask Firebase for the latest and update only if it changed */
     try {
 
         const productRef =
@@ -95,10 +111,8 @@ async function loadProduct() {
                 `products/${productId}`
             );
 
-
         const snapshot =
             await get(productRef);
-
 
         if (!snapshot.exists()) {
 
@@ -109,12 +123,18 @@ async function loadProduct() {
             return;
         }
 
-
         const product =
             snapshot.val();
 
+        const json = JSON.stringify(product);
 
-        renderProduct(product);
+        try {
+            localStorage.setItem(cacheKey, json);
+        } catch (error) { /* ignore */ }
+
+        if (json !== shownJson) {
+            renderProduct(product);
+        }
 
     } catch (error) {
 
@@ -246,7 +266,7 @@ function getProductImages(product) {
     // MAXIMUM 5 IMAGES
     // --------------------------------------
 
-    return images.slice(0, 5).map(image => optimizeImage(image, 1200));
+    return images.slice(0, 5).map(image => optimizeImage(image, 900));
 
 }
 
@@ -2020,13 +2040,35 @@ async function loadRelatedProducts(currentProduct) {
 
     try {
 
-        const snapshot = await get(ref(db, "products"));
+        let data = null;
 
-        if (!snapshot.exists()) {
-            return;
+        try {
+            const raw = localStorage.getItem(
+                "bk-cache:" + String(ref(db, "products"))
+            );
+
+            if (raw) {
+                data = JSON.parse(JSON.parse(raw).json);
+            }
+        } catch (error) {
+            data = null;
         }
 
-        const all = Object.entries(snapshot.val())
+        if (!data) {
+            const snapshot = await get(ref(db, "products"));
+
+            if (!snapshot.exists()) {
+                return;
+            }
+
+            data = snapshot.val();
+        }
+
+        document
+            .querySelectorAll(".related-products")
+            .forEach((el) => el.remove());
+
+        const all = Object.entries(data)
             .filter(([id, item]) =>
                 id !== productId && item && item.name
             );
