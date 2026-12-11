@@ -1,0 +1,132 @@
+/* Shared look for the admin forms (Add product, Gallery) — matches the dashboard */
+:root { --ch: #2a323a; --dk: #232a31; --pe: #f0b070; --pd: #d9822b; --cream: #fffaf4; --soft: #fdf0e0; --bd: #f0e6da; --mu: #6f7479; --red: #d93f3f; }
+
+body { background: var(--cream); color: var(--dk); }
+
+.ap-top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--bd);
+}
+.ap-back {
+    width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+    border: 1px solid var(--bd); border-radius: 12px; background: #fff; color: var(--dk); text-decoration: none;
+}
+.ap-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ap-top .add-product-heading, .ap-top .ap-title { text-align: left; margin: 0; padding: 0; }
+.ap-top h1 { font-size: 19px; margin: 0; letter-spacing: -.3px; color: var(--dk); }
+.ap-top p { margin: 2px 0 0; font-size: 12.5px; color: var(--mu); }
+
+.ap-wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; }
+
+.ap-box { background: #fff; border: 1px solid var(--bd); border-radius: 20px; padding: 18px 16px; margin-bottom: 14px; }
+.ap-box > h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: -.2px; color: var(--dk); }
+.ap-box > p.ap-hint { margin: 0 0 12px; font-size: 13px; color: var(--mu); line-height: 1.5; }
+.ap-box.optional { background: #fffdf9; }
+.ap-box.optional > h2 { color: var(--pd); font-size: 13px; letter-spacing: .5px; }
+
+.ap-wrap .form-group { margin-bottom: 14px; }
+.ap-wrap label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--dk); }
+.ap-wrap label small { font-weight: 600; color: var(--mu); margin-left: 6px; }
+.ap-wrap input[type="text"], .ap-wrap input[type="number"], .ap-wrap select, .ap-wrap textarea {
+    width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--bd); border-radius: 14px;
+    background: #fff; font: 500 15px Arial, sans-serif; color: var(--dk); box-sizing: border-box;
+}
+.ap-wrap textarea { padding: 12px 14px; min-height: 100px; resize: vertical; }
+.ap-wrap input:focus, .ap-wrap select:focus, .ap-wrap textarea:focus { outline: none; border-color: var(--pe); box-shadow: 0 0 0 3px rgba(240, 176, 112, .25); }
+.ap-wrap .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ap-wrap .field-help { display: block; margin-top: 6px; font-size: 12.5px; color: var(--mu); }
+
+/* photos */
+.ap-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ap-slot { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; }
+.ap-slot.empty { border: 2px dashed #e8c79d; background: var(--soft); display: grid; place-items: center; color: var(--pd); cursor: pointer; font-size: 30px; line-height: 1; padding: 0; }
+.ap-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ap-tag { position: absolute; left: 6px; bottom: 6px; padding: 3px 9px; border-radius: 999px; background: var(--ch); color: #fff; font: 800 10.5px Arial, sans-serif; }
+.ap-x { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: var(--red); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.ap-count { margin-top: 10px; font-size: 12.5px; color: var(--mu); }
+.ap-file { position: absolute; opacity: 0; width: 1px; height: 1px; bottom: 0; left: 50%; pointer-events: none; }
+.ap-pick { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; margin-top: 12px; border-radius: 14px; border: 1.5px solid var(--bd); background: #fff; color: var(--dk); font: 800 14.5px Arial, sans-serif; cursor: pointer; }
+.image-preview { display: none; margin-top: 12px; }
+.image-preview.show { display: block; }
+.image-preview img { width: 110px; height: 110px; object-fit: cover; border-radius: 14px; border: 1px solid var(--bd); }
+.image-preview::after { content: "Current photo. Choosing new photos replaces it."; display: block; margin-top: 6px; font-size: 12.5px; color: var(--mu); }
+
+/* toggle */
+.ap-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 0; font-size: 15px; font-weight: 800; cursor: pointer; }
+.ap-switch small { display: block; margin: 2px 0 0; font-weight: 500; font-size: 12.5px; color: var(--mu); }
+.ap-switch input { appearance: none; -webkit-appearance: none; flex: none; width: 48px; height: 28px; border-radius: 999px; background: #d8d8d8; position: relative; cursor: pointer; transition: background .2s; min-height: 0; padding: 0; border: 0; }
+.ap-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .2s; }
+.ap-switch input:checked { background: var(--pd); }
+.ap-switch input:checked::after { left: 23px; }
+
+/* sticky save bar */
+.ap-savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--bd); }
+.ap-savebar .add-product-submit, .ap-savebar button[type="submit"] {
+    display: block; width: 100%; max-width: 720px; margin: 0 auto; height: 52px; border: 0; border-radius: 14px;
+    background: var(--ch); color: #fff; font: 800 16px Arial, sans-serif; cursor: pointer; position: static; box-shadow: none;
+}
+.ap-savebar button[disabled] { opacity: .6; }
+.ap-msg { max-width: 720px; margin: 0 auto 8px; font-size: 13.5px; font-weight: 700; }
+
+/* label rules above are generic; these keep the special labels as designed */
+.ap-wrap label.ap-pick { display: flex; margin: 12px 0 0; }
+.ap-wrap label.ap-switch { display: flex; margin: 4px 0 0; }
+.ap-wrap label.ap-switch small { margin-left: 0; }
+.has-new .image-preview { display: none !important; }
+
+/* ---------- Gallery admin page ---------- */
+.gallery-admin-main { max-width: 720px; margin: 0 auto; padding: 16px 16px 130px; }
+.gallery-admin-top { display: none; }
+.gallery-admin-main > section {
+    background: #fff; border: 1px solid var(--bd); border-radius: 20px;
+    padding: 18px 16px; margin: 0 0 14px; box-shadow: none;
+}
+.gallery-admin-main > section h3 { margin: 0 0 12px; font-size: 16px; letter-spacing: -.2px; color: var(--dk); }
+.gallery-field { margin-bottom: 14px; }
+.gallery-field label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--dk); }
+.gallery-optional { margin-left: 6px; font-size: 11.5px; font-weight: 600; color: var(--mu); }
+.gallery-field input[type="text"], .gallery-field select, .gallery-field textarea {
+    width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--bd); border-radius: 14px;
+    background: #fff; font: 500 15px Arial, sans-serif; color: var(--dk); box-sizing: border-box;
+}
+.gallery-field textarea { padding: 12px 14px; min-height: 100px; resize: vertical; }
+.gallery-field input:focus, .gallery-field select:focus, .gallery-field textarea:focus {
+    outline: none; border-color: var(--pe); box-shadow: 0 0 0 3px rgba(240, 176, 112, .25);
+}
+.gallery-field input[type="file"] {
+    width: 100%; padding: 14px; box-sizing: border-box; border: 2px dashed #e8c79d; border-radius: 16px;
+    background: var(--soft); font: 600 13.5px Arial, sans-serif; color: var(--dk);
+}
+.gallery-field input[type="file"]::file-selector-button {
+    margin-right: 12px; padding: 10px 16px; border: 0; border-radius: 12px;
+    background: var(--ch); color: #fff; font: 800 14px Arial, sans-serif; cursor: pointer;
+}
+.gallery-help { display: block; margin-top: 6px; font-size: 12.5px; color: var(--mu); }
+.gallery-preview { width: 100%; max-height: 320px; object-fit: cover; border-radius: 16px; margin-top: 12px; }
+
+/* "show on home page" as a switch */
+.gallery-field label[for="gallery-featured"] { justify-content: space-between; flex-direction: row-reverse; font-size: 15px; }
+#gallery-featured {
+    appearance: none; -webkit-appearance: none; flex: none;
+    width: 48px !important; height: 28px !important; border-radius: 999px; background: #d8d8d8;
+    position: relative; cursor: pointer; transition: background .2s; border: 0; padding: 0; min-height: 0;
+}
+#gallery-featured::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: left .2s; }
+#gallery-featured:checked { background: var(--pd); }
+#gallery-featured:checked::after { left: 23px; }
+
+.gallery-status { margin: 4px 0 12px; font-size: 13.5px; font-weight: 700; }
+
+.gallery-form-actions {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--bd);
+}
+.gallery-submit-btn {
+    flex: 1; height: 52px; border: 0; border-radius: 14px; background: var(--ch); color: #fff;
+    font: 800 16px Arial, sans-serif; cursor: pointer;
+}
+.gallery-cancel-btn {
+    height: 52px; padding: 0 20px; border: 1px solid var(--bd); border-radius: 14px; background: #fff;
+    color: var(--dk); font: 800 15px Arial, sans-serif; cursor: pointer;
+}
