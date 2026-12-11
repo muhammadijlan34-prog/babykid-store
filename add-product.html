@@ -170,168 +170,117 @@
     <link rel="apple-touch-icon" href="assets/icons/admin-apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="BK Admin">
+    <link rel="stylesheet" href="admin-forms.css">
 </head>
 
 <body>
 
-    <main class="add-product-section">
-        <div class="container">
+    <header class="ap-top">
+        <a class="ap-back" href="dashboard.html" aria-label="Back to dashboard">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <div class="add-product-heading">
+            <h1>Add product</h1>
+            <p>Add a product to the Baby Kid collection.</p>
+        </div>
+    </header>
 
-            <a href="dashboard.html" class="back-link">
-                ← Back to Dashboard
-            </a>
+    <main class="add-product-section ap-wrap">
+        <form id="add-product-form" class="add-product-form">
 
-            <section class="add-product-card">
+            <section class="ap-box">
+                <h2>Photos</h2>
+                <p class="ap-hint">Up to 5 photos. The first one is the main photo shown on the shop.</p>
 
-                <div class="add-product-heading">
-                    <h1>Add New Product</h1>
-                    <p>Add a product to the Baby Kid collection.</p>
+                <div class="ap-photos" id="ap-photos"></div>
+                <div class="ap-count" id="ap-count"></div>
+
+                <label class="ap-pick" for="product-image">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Add photos
+                </label>
+                <input type="file" id="product-image" class="ap-file" name="image" accept="image/*" multiple required>
+
+                <div class="image-preview" id="image-preview">
+                    <img id="preview-image" alt="Current product photo">
+                </div>
+            </section>
+
+            <section class="ap-box">
+                <h2>Details</h2>
+
+                <div class="form-group">
+                    <label for="product-name">Product name</label>
+                    <input type="text" id="product-name" name="productName" placeholder="Enter product name" required>
                 </div>
 
-                <form id="add-product-form" class="add-product-form">
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select id="product-category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="newborn">New Born</option>
+                        <option value="boys">Boys</option>
+                        <option value="girls">Girls</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
 
+                <div class="form-group subcategory-group" id="newborn-subcategory-group">
+                    <label for="product-subcategory">New born type</label>
+                    <select id="product-subcategory" name="subcategory">
+                        <option value="">Select new born type</option>
+                        <option value="newborn-boys">Newborn Boys</option>
+                        <option value="newborn-girls">Newborn Girls</option>
+                    </select>
+                    <span class="field-help">Is this for a newborn boy or a newborn girl?</span>
+                </div>
+
+                <div class="form-row">
                     <div class="form-group">
-                        <label for="product-name">Product Name</label>
-                        <input
-                            type="text"
-                            id="product-name"
-                            name="productName"
-                            placeholder="Enter product name"
-                            required
-                        >
+                        <label for="product-price">Price (₹)</label>
+                        <input type="number" id="product-price" name="price" min="0" step="1" inputmode="numeric" placeholder="e.g. 499" required>
                     </div>
-
                     <div class="form-group">
-                        <label for="product-category">Main Category</label>
-                        <select
-                            id="product-category"
-                            name="category"
-                            required
-                        >
-                            <option value="">Select Category</option>
-                            <option value="newborn">New Born</option>
-                            <option value="boys">Boys</option>
-                            <option value="girls">Girls</option>
-                            <option value="accessories">Accessories</option>
-                        </select>
+                        <label for="product-old-price">Old price<small>optional</small></label>
+                        <input type="number" id="product-old-price" name="oldPrice" min="0" step="1" inputmode="numeric" placeholder="e.g. 699">
                     </div>
-
-                    <div
-                        class="form-group subcategory-group"
-                        id="newborn-subcategory-group"
-                    >
-                        <label for="product-subcategory">
-                            New Born Type
-                        </label>
-
-                        <select
-                            id="product-subcategory"
-                            name="subcategory"
-                        >
-                            <option value="">Select New Born Type</option>
-                            <option value="newborn-boys">Newborn Boys</option>
-                            <option value="newborn-girls">Newborn Girls</option>
-                        </select>
-
-                        <span class="field-help">
-                            Select whether this product is for a newborn boy
-                            or a newborn girl.
-                        </span>
-                    </div>
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-                            <label for="product-price">Selling Price (₹)</label>
-                            <input
-                                type="number"
-                                id="product-price"
-                                name="price"
-                                min="0"
-                                step="1"
-                                placeholder="e.g. 499"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="product-old-price">Old Price (₹)</label>
-                            <input
-                                type="number"
-                                id="product-old-price"
-                                name="oldPrice"
-                                min="0"
-                                step="1"
-                                placeholder="Optional"
-                            >
-                        </div>
-
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-badge">Product Badge <small style="font-weight:400;color:#888">(optional — e.g. New, Offer)</small></label>
-                        <select id="product-badge" name="badge">
-                            <option value="">No Badge</option>
-                            <option value="New">New</option>
-                            <option value="Sale">Sale</option>
-                            <option value="Popular">Popular</option>
-                            <option value="Featured">Featured</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-soldout" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
-                            <input type="checkbox" id="product-soldout" name="soldOut" style="width:20px;height:20px;">
-                            Mark as sold out
-                            <small style="font-weight:400;color:#888">(shows a "Sold out" tag and stops orders)</small>
-                        </label>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-image">Product Photos</label>
-                        <input
-                            type="file"
-                            id="product-image"
-                            name="image"
-                            accept="image/*"
-                            multiple
-                            required
-                        >
-                        <span class="field-help">
-                            Choose at least one photo. You can add up to 5 (first photo is the main one).
-                        </span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-description">Description <small style="font-weight:400;color:#888">(optional)</small></label>
-                        <textarea
-                            id="product-description"
-                            name="description"
-                            placeholder="Enter product details (optional)"
-                        ></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-sizes">Available Sizes <small style="font-weight:400;color:#888">(optional — leave empty if no sizes)</small></label>
-                        <input
-                            type="text"
-                            id="product-sizes"
-                            name="sizes"
-                            placeholder="e.g. 0-3M, 3-6M, S, M, L"
-                        >
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="add-product-submit"
-                    >
-                        Add Product
-                    </button>
-
-                </form>
-
+                </div>
             </section>
-        </div>
+
+            <section class="ap-box optional">
+                <h2>OPTIONAL</h2>
+
+                <div class="form-group">
+                    <label for="product-sizes">Available sizes<small>leave empty if no sizes</small></label>
+                    <input type="text" id="product-sizes" name="sizes" placeholder="e.g. 0-3M, 3-6M, S, M, L">
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" name="description" placeholder="Enter product details"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-badge">Badge<small>e.g. New, Offer</small></label>
+                    <select id="product-badge" name="badge">
+                        <option value="">No badge</option>
+                        <option value="New">New</option>
+                        <option value="Sale">Sale</option>
+                        <option value="Popular">Popular</option>
+                        <option value="Featured">Featured</option>
+                    </select>
+                </div>
+
+                <label class="ap-switch" for="product-soldout">
+                    <span>Mark as sold out<small>Shows a "Sold out" tag and stops orders</small></span>
+                    <input type="checkbox" id="product-soldout" name="soldOut">
+                </label>
+            </section>
+
+            <div class="ap-savebar">
+                <button type="submit" class="add-product-submit">Add Product</button>
+            </div>
+        </form>
     </main>
 
     <script>
@@ -364,6 +313,7 @@
     </script>
 
     <script type="module" src="add-product.js"></script>
+    <script src="admin-ui.js"></script>
 
     <script src="admin-pwa.js"></script>
 </body>
