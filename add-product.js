@@ -1,5 +1,6 @@
 
 import { auth, db } from "./firebase.js";
+import { prepareImage } from "./image-compress.js";
 
 import {
     onAuthStateChanged
@@ -211,10 +212,26 @@ async function uploadImageToCloudinary(file) {
     formData.append("file", file);
     formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
-    const response = await fetch(CLOUDINARY_UPLOAD_URL, {
-        method: "POST",
-        body: formData
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 90000);
+
+    let response;
+
+    try {
+        response = await fetch(CLOUDINARY_UPLOAD_URL, {
+            method: "POST",
+            body: formData,
+            signal: controller.signal
+        });
+    } catch (error) {
+        throw new Error(
+            error && error.name === "AbortError"
+                ? "The photo upload took too long. Check the internet and try again."
+                : "Photo upload failed. Check the internet and try again."
+        );
+    } finally {
+        clearTimeout(timer);
+    }
 
     const data = await response.json();
 
@@ -426,25 +443,44 @@ form?.addEventListener("submit", async (event) => {
         if (selectedFiles.length > 0) {
             imageUrls = [];
 
-            for (let i = 0; i < selectedFiles.length; i++) {
-                const file = selectedFiles[i];
+            const files = Array.from(selectedFiles);
 
+            files.forEach((file, i) => {
                 if (!file.type.startsWith("image/")) {
                     throw new Error(`Photo ${i + 1} is not a valid image.`);
                 }
 
-                if (file.size > 10 * 1024 * 1024) {
-                    throw new Error(`Photo ${i + 1} exceeds 10MB.`);
+                if (file.size > 25 * 1024 * 1024) {
+                    throw new Error(`Photo ${i + 1} is too large.`);
                 }
+            });
 
-                if (submitButton) {
-                    submitButton.textContent =
-                        `Uploading Photo ${i + 1}/${selectedFiles.length}...`;
-                }
-
-                const url = await uploadImageToCloudinary(file);
-                imageUrls.push(url);
+            /* 1. shrink the photos on the phone, 2. upload them all at the same time */
+            if (submitButton) {
+                submitButton.textContent = "Preparing photos...";
             }
+
+            const prepared = await Promise.all(files.map((f) => prepareImage(f)));
+
+            let done = 0;
+
+            if (submitButton) {
+                submitButton.textContent = `Uploading 0/${prepared.length}...`;
+            }
+
+            imageUrls = await Promise.all(
+                prepared.map(async (file) => {
+                    const url = await uploadImageToCloudinary(file);
+
+                    done++;
+
+                    if (submitButton) {
+                        submitButton.textContent = `Uploading ${done}/${prepared.length}...`;
+                    }
+
+                    return url;
+                })
+            );
         }
 
         if (imageUrls.length === 0) {

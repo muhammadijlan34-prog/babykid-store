@@ -1,5 +1,6 @@
 
 import { auth, db } from "./firebase.js";
+import { prepareImage } from "./image-compress.js";
 import { onValueCached } from "./fast-data.js";
 
 import {
@@ -668,10 +669,14 @@ form?.addEventListener("submit", async (event) => {
         // Upload a new image if selected.
         if (selectedFile) {
 
-            showStatus("Uploading image to Cloudinary...");
+            showStatus("Preparing photo...");
+
+            const smaller = await prepareImage(selectedFile);
+
+            showStatus("Uploading photo...");
 
             imageUrl =
-                await uploadImageToCloudinary(selectedFile);
+                await uploadImageToCloudinary(smaller);
 
         }
 
