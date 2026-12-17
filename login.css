@@ -306,3 +306,18 @@ body {
 @media (prefers-reduced-motion: reduce) { .login-bunny { animation: none; } }
 
 [hidden] { display: none !important; }
+
+
+/* long-press must not select words or open the copy menu */
+body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select, [contenteditable] {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+}

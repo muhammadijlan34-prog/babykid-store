@@ -476,3 +476,42 @@ html { scroll-behavior: smooth; }
     .ad-hello h2 { font-size: 32px; }
     .ad-hello img { height: 140px; }
 }
+
+
+/* long-press must not select words or open the copy menu */
+body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select, [contenteditable] {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+
+/* website button + install card */
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.visit-site {
+    display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px;
+    border: 1px solid #f0e6da; border-radius: 12px; background: #fff; color: #232a31;
+    font: 800 14px Arial, sans-serif; text-decoration: none;
+}
+.ad-install {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 14px 0;
+    padding: 16px; border-radius: 18px; background: #fff7ec; border: 1px solid #f3c48f;
+}
+.ad-install[hidden] { display: none; }
+.ad-install-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ad-install-text strong { font-size: 16px; color: #232a31; }
+.ad-install-text span { font-size: 13.5px; color: #6f7479; line-height: 1.5; }
+.ad-install-text ol { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; color: #232a31; line-height: 1.6; }
+.ad-install-btn {
+    flex: none; height: 44px; padding: 0 22px; border: 0; border-radius: 12px;
+    background: #2a323a; color: #fff; font: 800 15px Arial, sans-serif; cursor: pointer;
+}
+.ad-install-btn[hidden] { display: none; }
+@media (max-width: 520px) { .visit-site { padding: 0 12px; } }

@@ -130,3 +130,18 @@ body { background: var(--cream); color: var(--dk); }
     height: 52px; padding: 0 20px; border: 1px solid var(--bd); border-radius: 14px; background: #fff;
     color: var(--dk); font: 800 15px Arial, sans-serif; cursor: pointer;
 }
+
+
+/* long-press must not select words or open the copy menu */
+body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select, [contenteditable] {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+}
